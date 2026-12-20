@@ -10,7 +10,7 @@ async function createIndexes() {
 
     await db.collection("users").createIndex(
       { email: 1 },
-      { unique: true }
+      { name: "users_email_uidx", unique: true }
     );
 
     await db.collection("users").createIndex(
@@ -91,3 +91,4 @@ createIndexes().catch((error) => {
   console.error("Index creation failed:", error.name);
   process.exitCode = 1;
 });
+
