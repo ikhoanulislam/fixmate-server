@@ -1,4 +1,6 @@
-﻿import express from "express";
+﻿import { toNodeHandler } from "better-auth/node";
+import { auth } from "./lib/auth.js";
+import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { env } from "./config/env.js";
@@ -16,6 +18,8 @@ app.use(
     credentials: true,
   })
 );
+
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json({ limit: "1mb" }));
 
@@ -57,3 +61,4 @@ app.use((_req, res) => {
 });
 
 export default app;
+
