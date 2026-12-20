@@ -1,3 +1,4 @@
+import paymentRoutes, { webhook } from "./routes/payment.routes.js";
 import bookingRoutes from "./routes/booking.routes.js";
 import serviceRoutes from "./routes/service.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
@@ -26,6 +27,7 @@ app.use(
 
 app.all("/api/auth/*splat", toNodeHandler(auth));
 
+app.use("/api/payments/webhook", webhook);
 app.use(express.json({ limit: "1mb" }));
 
 app.use("/api/security", securityRoutes);
@@ -33,6 +35,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.get("/", (_req, res) => {
   res.json({
