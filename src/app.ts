@@ -1,6 +1,7 @@
+import serviceRoutes from "./routes/service.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
-﻿import securityRoutes from "./routes/security.routes.js";
+import securityRoutes from "./routes/security.routes.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 import express from "express";
@@ -29,6 +30,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use("/api/security", securityRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/services", serviceRoutes);
 
 app.get("/", (_req, res) => {
   res.json({
@@ -68,5 +70,6 @@ app.use((_req, res) => {
 });
 
 export default app;
+
 
 
