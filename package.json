@@ -9,7 +9,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "db:indexes": "tsx src/scripts/create-indexes.ts"
+    "db:indexes": "tsx src/scripts/create-indexes.ts",
+    "db:seed-admin": "tsx src/scripts/seed-admin.ts"
   },
   "keywords": [],
   "author": "",
