@@ -52,7 +52,7 @@ router.post("/create-checkout-session",async(req,res)=>{
     attempt++;
   }
   const base=env.CLIENT_URL.replace(/\/+$/,"");
-  const s=await stripe.checkout.sessions.create({mode:"payment",payment_method_types:["card"],customer_email:b.customerEmail,metadata:{bookingId:b._id.toHexString(),customerEmail:b.customerEmail},line_items:[{quantity:1,price_data:{currency:"usd",unit_amount:cents,product_data:{name:b.serviceTitle}}}],success_url:`${base}/payment/success?session_id={CHECKOUT_SESSION_ID}`,cancel_url:`${base}/payment/cancel`},{idempotencyKey:`fixmate-${b._id.toHexString()}-${attempt}`});
+  const s=await stripe.checkout.sessions.create({mode:"payment",customer_email:b.customerEmail,metadata:{bookingId:b._id.toHexString(),customerEmail:b.customerEmail},line_items:[{quantity:1,price_data:{currency:"usd",unit_amount:cents,product_data:{name:b.serviceTitle}}}],success_url:`${base}/payment/success?session_id={CHECKOUT_SESSION_ID}`,cancel_url:`${base}/payment/cancel`},{idempotencyKey:`fixmate-${b._id.toHexString()}-${attempt}`});
   const updated=await bookings.updateOne({_id:b._id,paymentStatus:"unpaid",stripeSessionId:b.stripeSessionId??{$exists:false}},{$set:{stripeSessionId:s.id,checkoutAttempt:attempt}});
   if(!updated.matchedCount){const current=await bookings.findOne({_id:b._id});if(current?.stripeSessionId!==s.id || current.paymentStatus!=="unpaid"){res.status(409).json({message:"Refresh booking and retry."});return;}}
   res.json({url:s.url});
