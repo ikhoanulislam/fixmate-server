@@ -7,6 +7,8 @@ const envSchema = z.object({
     .enum(["development", "production", "test"])
     .default("development"),
   CLIENT_URL: z.string().url().default("http://localhost:3000"),
+  MONGODB_URI: z.string().min(1),
+  MONGODB_DB_NAME: z.string().min(1).default("fixmate_a9"),
 });
 
 export const env = envSchema.parse(process.env);

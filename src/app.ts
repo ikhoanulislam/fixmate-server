@@ -2,6 +2,7 @@
 import cors from "cors";
 import helmet from "helmet";
 import { env } from "./config/env.js";
+import { db } from "./lib/mongodb.js";
 
 const app = express();
 
@@ -25,14 +26,27 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.get("/api/health", (_req, res) => {
-  res.status(200).json({
-    success: true,
-    service: "FixMate API",
-    status: "running",
-    environment: env.NODE_ENV,
-    timestamp: new Date().toISOString(),
-  });
+app.get("/api/health", async (_req, res) => {
+  try {
+    await db.command({ ping: 1 });
+
+    res.status(200).json({
+      success: true,
+      service: "FixMate API",
+      status: "running",
+      database: "connected",
+      environment: env.NODE_ENV,
+      timestamp: new Date().toISOString(),
+    });
+  } catch {
+    res.status(503).json({
+      success: false,
+      service: "FixMate API",
+      status: "degraded",
+      database: "disconnected",
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 app.use((_req, res) => {
