@@ -8,13 +8,16 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
+import { createRequire } from "node:module";
 import { env } from "./config/env.js";
 import { db } from "./lib/mongodb.js";
 
 const app = express();
 
 app.disable("x-powered-by");
+
+const require = createRequire(import.meta.url);
+const helmet = require("helmet") as typeof import("helmet").default;
 
 app.use(helmet());
 
